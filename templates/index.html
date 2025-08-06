@@ -1,0 +1,88 @@
+{{define "content"}}
+<div class="main-container two-column-layout">
+    <div class="left-panel">
+        <div class="card-img">
+            <img src="/static/image3.png" alt="Cute doodle lion" />
+        </div>
+        <p class="lion-quote">"Yes, I'm literally lion. And yes, I can't read. So what?"</p>
+        <p class="lion-quote">- Simba -</p>
+    </div>
+
+    <div class="right-panel">
+        <div class="filters">
+            <form action="/" method="POST" class="filter-form">
+                <div class="filter-group">
+                    <select id="sortby" name="sortby" class="filter-select">
+                        <option value="hot" {{if eq .Filters.SortBy "hot"}}selected{{end}}>Hot 🔥</option>
+                        <option value="new" {{if eq .Filters.SortBy "new"}}selected{{end}}>New ⭐</option>
+                        <option value="top" {{if eq .Filters.SortBy "top"}}selected{{end}}>Top 🏆</option>
+                        <option value="controversial" {{if eq .Filters.SortBy "controversial"}}selected{{end}}>Controversial 🌶️</option>
+                    </select>
+                    <select id="category" name="category" class="filter-select">
+                        <option value="">All Categories 🦁</option>
+                        {{range .Categories}}
+                        <option value="{{.}}" {{if eq . $.Filters.Category}}selected{{end}}>{{.}}</option>
+                        {{end}}
+                    </select>
+                    <button type="submit" class="filter-submit">Apply Filters</button>
+                </div>
+                <input type="hidden" name="search" value="{{.Filters.Search}}">
+            </form>
+        </div>
+            {{range .Posts}}
+            <div class="post-card">
+                <h2 class="post-header"><a href="/post/{{.ID}}">{{.Title}}</a></h2>
+                <p class="post-meta">
+                    Posted by <a href="/user/{{.Username}}">{{.Username}}</a> on
+                    {{if eq .CreatedAt .EditedAt}}
+                    {{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+                    {{else}}
+                    {{.EditedAt.Format "January 2, 2006 at 15:04"}} (edited)
+                    {{end}}
+                </p>
+                {{if .Image}}
+                <a href="/post/{{.ID}}" class="post-image">
+                    <img src="/static/posts/{{.Image}}" alt="Post image">
+                </a>
+                {{end}}
+                <p class="post-snippet">{{.Content}}</p>
+                <div class="post-metadata">
+                    <div class="post-tags">
+                        {{range .Categories}}
+                        <span class="tag">{{.}}</span>
+                        {{end}}
+                    </div>
+                </div>
+                <div class="post-actions">
+                    <div class="action-group">
+                        {{if $.LoggedIn}}
+                        {{if eq (index $.UserPostVotes .ID) 1}}
+                        <a href="/post/{{.ID}}/remVote" class="action active-like">👍 {{.Likes}}</a>
+                        {{else}}
+                        <a href="/post/{{.ID}}/like" class="action">👍 {{.Likes}}</a>
+                        {{end}}
+
+                        {{if eq (index $.UserPostVotes .ID) 0}}
+                        <a href="/post/{{.ID}}/remVote" class="action active-dislike">👎 {{.Dislikes}}</a>
+                        {{else}}
+                        <a href="/post/{{.ID}}/dislike" class="action">👎 {{.Dislikes}}</a>
+                        {{end}}
+                        {{else}}
+                        <span>👍 {{.Likes}}</span>
+                        <span>👎 {{.Dislikes}}</span>
+                        {{end}}
+                        <a href="/post/{{.ID}}#comments" class="action">💬 {{.CommentCount}}</a>
+                    </div>
+                    <a href="/post/{{.ID}}" class="read-more-btn">Read full post</a>
+                </div>
+            </div>
+            {{else}}
+            <div class="no-post-card">
+                <p>No posts yet! Be the first to share something.</p>
+            </div>
+            {{end}}
+    </div>
+</div>
+
+<a href="#" class="scroll-top-btn">↑</a>
+{{end}}

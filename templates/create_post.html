@@ -1,0 +1,66 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/createpost.css">
+{{end}}
+
+{{define "content"}}
+<div class="main-container">
+    <div class="left-panel">
+        <div class="card-img">
+            <img src="/static/play_lion.png" alt="Cute doodle lion" />
+        </div>
+        <p class="lion-quote">"One roar, one post at a time."</p>
+        <p class="lion-quote">- Simba -</p>
+    </div>
+
+    <div class="form-card">
+        {{if .Post}}
+        <h1>Edit Your Post 🦁</h1>
+        {{else}}
+        <h1>Roar a New Post 🦁</h1>
+        {{end}}
+        <form method="POST" action="/createpost" class="create-post-form" enctype="multipart/form-data">
+            {{if .Post}}
+            <input type="hidden" name="edit-post-id" value="{{.Post.ID}}">
+            {{end}}
+            
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{if .Post}}{{.Post.Title}}{{end}}" required>
+            
+            {{if .Post.Image}}
+            <label for="post-image">Post Image</label>
+            <div class="current-image">
+                <img src="/static/posts/{{.Post.Image}}" alt="Current post image" class="post-image-preview">
+                <p class="image-note">Current image: {{.Post.Image}}</p>
+                <p class="image-note">Upload a new image to replace the current one (optional)</p>
+            </div>
+            {{else}}
+            <label for="post-image">Post Image (optional)</label>
+            {{end}}
+            <div class="file-input-wrapper">
+                <input type="file" name="post-image" id="post-image" accept="image/*">
+                <p class="image-note">* Maximum file size: 2MB</p>
+                <p class="image-note">* Supported formats: JPG, PNG, GIF</p>
+            </div>
+
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="8" required>{{if .Post}}{{.Post.Content}}{{end}}</textarea>
+
+            <label>Categories (select at least one)</label>
+            <div class="category-tags">
+                {{range .Categories}}
+                <label class="tag-label">
+                    <input type="checkbox" name="categories" value="{{.}}" {{if and $.Post (in . $.Post.Categories)}}checked{{end}}>
+                    <span class="tag">{{.}}</span>
+                </label>
+                {{end}}
+            </div>
+
+            {{if .Error}}
+            <p class="form-error">{{.Error}}</p>
+            {{end}}
+
+            <button type="submit">{{if .Post}}Update Post{{else}}Create Post{{end}}</button>
+        </form>
+    </div>
+</div>
+{{end}}

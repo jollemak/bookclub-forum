@@ -1,0 +1,39 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/login.css">
+{{end}}
+
+{{define "content"}}
+<div class="form-container">
+	<p class="title">Register</p>
+	<form class="form" method="POST" action="/register">
+		<div class="input-group">
+			<label for="username">Username</label>
+			<input type="text" name="username" id="username" placeholder="" value="{{.Username}}" required>
+		</div>
+
+		<div class="input-group">
+			<label for="email">Email</label>
+			<input type="email" name="email" id="email" placeholder="" value="{{.Email}}" required>
+		</div>
+
+		<div class="input-group">
+			<label for="password">Password</label>
+			<input type="password" name="password" id="password" placeholder="" value="{{.Password}}" required>
+		</div>
+
+		<div class="input-group">
+			<label for="repeat-password">Repeat Password</label>
+			<input type="password" name="repeat_password" id="repeat-password" placeholder="" value="{{.RepeatPassword}}" required>
+		</div>
+		{{if .Error}}
+		<p class="form-error">{{.Error}}</p>
+  		{{end}}
+
+		<button class="sign" type="submit">Register</button>
+	</form>
+
+	<p class="signup">Already have an account?
+		<a rel="noopener noreferrer" href="/login">Login</a>
+	</p>
+</div>
+{{end}}

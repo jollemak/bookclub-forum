@@ -1,0 +1,23 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/404.css">
+{{end}}
+
+{{define "content"}}
+<div class="main-container">
+
+    <div class="left-panel">
+        <div class="card-img">
+            <img src="/static/lost_lion.png" alt="Cute doodle lion" />
+        </div>
+        <p class="lion-quote">"How did we get here? There's no funny symbols here?!"</p>
+        <p class="lion-quote">- Simba -</p>
+    </div>
+
+    <div class="right-panel">
+        <h1>{{.ErrorCode}} - Error</h1>
+        <p>{{.ErrorMessage}}</p>
+        <a href="/" class="back-btn">Go back to the homepage</a>
+    </div>
+
+</div>
+{{end}}

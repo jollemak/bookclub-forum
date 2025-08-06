@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?&family=Itim&display=swap');
+
+.profile-page {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2em;
+	padding: 2em;
+	max-width: 1400px;
+	margin: 0 auto;
+	align-items: flex-start;
+}
+
+.profile-settings {
+	flex: 1;
+	min-width: 360px;
+	background: #fff8e7;
+	padding: 2em;
+	border: 2px solid #f4b400;
+	border-radius: 10px;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+	text-align: center;
+}
+
+.profile-settings .profile-pic {
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #f4b400;
+	margin-bottom: 1em;
+}
+
+.profile-settings h1 {
+	font-size: 1.8em;
+	color: #333;
+	font-family: "Itim", cursive;
+}
+
+.profile-posts {
+	flex: 2;
+	min-width: 360px;
+	background: #fff8e7;
+	padding: 2em;
+	border: 2px solid #f4b400;
+	border-radius: 10px;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-direction: column;
+	gap: 2em;
+}
+
+.toggle-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 1em;
+	margin-bottom: 2em;
+}
+
+.toggle-btn {
+	padding: 0.8em 1.5em;
+	font-size: 1.1em;
+	border: 2px solid #f4b400;
+	background-color: transparent;
+	color: #f4b400;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-decoration: none;
+	display: inline-block;
+	background-color: transparent;
+}
+
+.toggle-btn:hover {
+	background-color: #e5a900;
+	color: white;
+}
+
+/* Remove pointer-events: none and make sure background-color is explicitly set */
+.toggle-btn.active {
+	background-color: #f4b400;
+	color: white;
+}
+
+.post-section {
+	display: block;
+}
+
+.post-section h2 {
+	margin-bottom: 0.5em;
+	font-size: 1.8em;
+	text-align: center;
+	color: #333;
+	font-family: "Itim", cursive;
+}
+
+.post-card-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+}
+
+.post-card {
+	flex: 1 1 calc(50% - 1em);
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 1.5em;
+	text-align: center;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+	font-family: "Itim", cursive;
+	color: #333;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.8em;
+}
+
+.post-card h3 {
+	font-size: 1.6em;
+	color: #333;
+}
+
+.post-content-snippet {
+	font-size: 1.4em;
+	color: #333;
+	margin-top: -0.5em;
+}
+
+.post-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	justify-content: center;
+}
+
+.post-meta .action,
+post-meta .read-more-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 48px;
+	padding: 0 1em;
+	background-color: #fff3cf;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+	font-size: 1.2em;
+	font-weight: 500;
+	font-family: "Itim", cursive;
+	text-decoration: none;
+	color: #333;
+}
+
+.post-meta .read-more-btn {
+	background-color: #015D52;
+	color: white;
+}
+
+.post-meta .action:hover,
+.post-meta .read-more-btn:hover {
+	transform: scale(1.05);
+}
+
+.post-meta .read-more-btn:hover {
+	background-color: #347d75;
+}
+
+.post-date {
+	font-size: 0.95em;
+	color: #777;
+}
+
+.post-image {
+	width: 100%;
+	max-height: 400px;
+	overflow: hidden;
+	margin: 1em 0;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #fff;
+}
+
+.post-image img {
+	max-width: 100%;
+	max-height: 400px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+	border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+	.profile-page {
+		flex-direction: column;
+	}
+
+	.post-card {
+		flex: 1 1 calc(100%);
+	}
+}

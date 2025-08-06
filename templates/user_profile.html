@@ -1,0 +1,134 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/user_profile.css">
+{{end}}
+
+{{define "content"}}
+<div class="profile-page">
+    <div class="profile-settings">
+        <div class="profile-header">
+            <img src="/static/lions/{{.ProfileImage}}" alt="Profile Picture" class="profile-pic">
+            <h1>{{.ProfileUsername}}'s Profile</h1>
+        </div>
+    </div>
+
+    <div class="profile-posts">
+<div class="toggle-buttons">
+    <a href="/user/{{.ProfileUsername}}?view=posts"
+        class="toggle-btn {{if or (not .View) (eq .View `posts`)}}active{{end}}">
+        Posts
+    </a>
+    <a href="/user/{{.ProfileUsername}}?view=liked" class="toggle-btn {{if eq .View `liked`}}active{{end}}">
+        Liked Posts
+    </a>
+</div>
+
+        {{if eq .View "posts"}}
+        <div class="post-section visible">
+            <h2>Posts by {{.ProfileUsername}}</h2>
+            <div class="post-card-list">
+                {{range .UserPosts}}
+                <div class="post-card">
+                    <h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+                    {{if .Image}}
+                    <div class="post-image">
+                        <img src="/static/posts/{{.Image}}" alt="Post image">
+                    </div>
+                    {{end}}
+                    <p class="post-content-snippet">{{.Content}}</p>
+                    <div class="post-meta">
+                        {{if $.LoggedIn}}
+                        {{if eq (index $.UserPostVotes .ID) 1}}
+                        <form method="POST" action="/post/{{.ID}}/remVote">
+                            <button type="submit" class="action active-like">👍 {{.Likes}}</button>
+                        </form>
+                        {{else}}
+                        <form method="POST" action="/post/{{.ID}}/like">
+                            <button type="submit" class="action">👍 {{.Likes}}</button>
+                        </form>
+                        {{end}}
+
+                        {{if eq (index $.UserPostVotes .ID) 0}}
+                        <form method="POST" action="/post/{{.ID}}/remVote">
+                            <button type="submit" class="action active-dislike">👎 {{.Dislikes}}</button>
+                        </form>
+                        {{else}}
+                        <form method="POST" action="/post/{{.ID}}/dislike">
+                            <button type="submit" class="action">👎 {{.Dislikes}}</button>
+                        </form>
+                        {{end}}
+                        {{else}}
+                        <span>👍 {{.Likes}}</span>
+                        <span>👎 {{.Dislikes}}</span>
+                        {{end}}
+
+                        <a href="/post/{{.ID}}#comments" class="action">💬 {{.CommentCount}}</a>
+                        <a href="/post/{{.ID}}" class="read-more-btn">Read full post</a>
+                    </div>
+                    <div class="post-date">
+                        {{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+                    </div>
+                </div>
+                {{else}}
+                <div class="post-card">
+                    <p>{{.ProfileUsername}} hasn't created any posts yet.</p>
+                </div>
+                {{end}}
+            </div>
+        </div>
+        {{else}}
+        <div class="post-section visible">
+            <h2>Posts {{.ProfileUsername}} Liked</h2>
+            <div class="post-card-list">
+                {{range .LikedPosts}}
+                <div class="post-card">
+                    <h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+                    {{if .Image}}
+                    <div class="post-image">
+                        <img src="/static/posts/{{.Image}}" alt="Post image">
+                    </div>
+                    {{end}}
+                    <p class="post-content-snippet">{{.Content}}</p>
+                    <div class="post-meta">
+                        {{if $.LoggedIn}}
+                        {{if eq (index $.UserPostVotes .ID) 1}}
+                        <form method="POST" action="/post/{{.ID}}/remVote">
+                            <button type="submit" class="action active-like">👍 {{.Likes}}</button>
+                        </form>
+                        {{else}}
+                        <form method="POST" action="/post/{{.ID}}/like">
+                            <button type="submit" class="action">👍 {{.Likes}}</button>
+                        </form>
+                        {{end}}
+
+                        {{if eq (index $.UserPostVotes .ID) 0}}
+                        <form method="POST" action="/post/{{.ID}}/remVote">
+                            <button type="submit" class="action active-dislike">👎 {{.Dislikes}}</button>
+                        </form>
+                        {{else}}
+                        <form method="POST" action="/post/{{.ID}}/dislike">
+                            <button type="submit" class="action">👎 {{.Dislikes}}</button>
+                        </form>
+                        {{end}}
+                        {{else}}
+                        <span>👍 {{.Likes}}</span>
+                        <span>👎 {{.Dislikes}}</span>
+                        {{end}}
+
+                        <a href="/post/{{.ID}}#comments" class="action">💬 {{.CommentCount}}</a>
+                        <a href="/post/{{.ID}}" class="read-more-btn">Read full post</a>
+                    </div>
+                    <div class="post-date">
+                        {{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+                    </div>
+                </div>
+                {{else}}
+                <div class="post-card">
+                    <p>{{.ProfileUsername}} hasn't liked any posts yet.</p>
+                </div>
+                {{end}}
+            </div>
+        </div>
+        {{end}}
+    </div>
+</div>
+{{end}}

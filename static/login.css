@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Itim&display=swap');
+
+.form-container {
+  width: 460px;
+  border-radius: 0.75rem;
+  background-color: #fff8e7;
+  padding: 2rem;
+  color: #333;
+  margin: 4em auto;
+  box-shadow: 0 10px 25px rgba(244, 180, 0, 0.2);
+  transition: box-shadow 0.3s ease, border 0.3s ease;
+  border: 2px solid #f4b400;
+}
+
+.form-container:hover {
+  box-shadow: 0 0 12px 3px #f4b400;
+  border-color: #f4b400;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.form {
+  margin-top: 1.5rem;
+}
+
+.input-group {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.input-group label {
+  display: block;
+  color: #333;
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+}
+
+.input-group input {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid #f4b400;
+  outline: 0;
+  background-color: #fdfdfd;
+  padding: 0.9rem;
+  color: #333;
+  font-size: 1.3rem;
+  font-family: "Itim", cursive;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  border-color: #f4b400;
+}
+
+.forgot {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 1rem;
+  color: #a61015;
+  margin: 6px 0 14px 0;
+}
+
+.forgot a,
+.signup a {
+  color: #a61015;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.forgot a:hover,
+.signup a:hover {
+  text-decoration: underline #f4b400;
+}
+
+.sign {
+  display: block;
+  width: 100%;
+  background-color: #f4b400;
+  padding: 0.9rem;
+  text-align: center;
+  color: #333;
+  border: none;
+  font-family: "Itim", cursive;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 1.6rem;
+  transition: background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sign:hover {
+  background-color: #a61015;
+}
+
+.social-message {
+  display: flex;
+  align-items: center;
+  padding-top: 1rem;
+}
+
+.line {
+  height: 1px;
+  flex: 1 1 0%;
+  background-color: #374151;
+}
+
+.social-message .message {
+  padding: 0 0.75rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.signup {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333;
+  margin-top: 1.2rem;
+}
+
+.input-group:last-of-type {
+	margin-bottom: 1.5em;
+}
+
+.form-error {
+	color: #a61015;
+	background-color: #ffeaea;
+	padding: 10px 15px;
+	border: 2px solid #a61015;
+	border-radius: 6px;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 1em;
+	margin-bottom: 1em;
+}

@@ -1,0 +1,169 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/profile.css">
+{{end}}
+
+{{define "content"}}
+<div class="profile-page">
+	<div class="profile-settings">
+		<div class="profile-header">
+			<img src="/static/lions/{{.ProfileImage}}" alt="Profile Picture" class="profile-pic">
+			<h1>Hello, {{.Username}} 👋</h1>
+		</div>
+
+		<form method="POST" action="/profile" class="profile-form" enctype="multipart/form-data">
+			<h2>Update your info</h2>
+
+			<div class="form-group">
+				<label>Email</label>
+				<input type="email" name="email" value="{{.Email}}" required>
+			</div>
+			<div class="form-group">
+				<label>Username</label>
+				<input type="text" name="username" value="{{.Username}}" required>
+			</div>
+			<div class="form-group">
+				<label>New Password (optional)</label>
+				<input type="password" name="password">
+			</div>
+
+			<div class="form-group">
+				<label>Choose your lion avatar:</label>
+				<div class="avatar-grid">
+					{{range .AvailableImages}}
+					<label class="avatar-option">
+						<input type="radio" name="profile_image" value="{{.}}" {{if eq . $.ProfileImage}}checked{{end}}>
+						<img src="/static/lions/{{.}}" alt="Avatar">
+					</label>
+					{{end}}
+				</div>
+				<label>Or upload your own:</label>
+				<div class="file-input-wrapper">
+					<input type="file" name="profile_image" id="profile_image" accept="image/*">
+					<p class="image-note">* Maximum file size: 2MB</p>
+					<p class="image-note">* Supported formats: JPG, PNG, GIF</p>
+				</div>
+			</div>
+
+			{{if .Success}}<p class="success-msg">{{.Success}}</p>{{end}}
+			{{if .Error}}
+			<p class="form-error">{{.Error}}</p>
+			{{end}}
+
+			<button class="update-btn" type="submit">Update Profile</button>
+		</form>
+	</div>
+
+	<div class="profile-posts">
+		<div class="toggle-buttons">
+			<a href="/profile?view=posts" class="toggle-btn {{if or (not .View) (eq .View `posts`)}}active{{end}}">
+				Posts
+			</a>
+			<a href="/profile?view=liked" class="toggle-btn {{if eq .View `liked`}}active{{end}}">
+				Liked Posts
+			</a>
+		</div>
+
+		{{if or (not .View) (eq .View "posts")}}
+		<div class="post-section visible">
+			<h2>Your Posts</h2>
+			<div class="post-card-list">
+				{{range .UserPosts}}
+				<div class="post-card">
+					<h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+					{{if .Image}}
+					<a href="/post/{{.ID}}" class="post-image">
+						<img src="/static/posts/{{.Image}}" alt="Post image">
+					</a>
+					{{end}}
+					<p class="post-content-snippet">{{.Content}}</p>
+
+					<div class="post-meta">
+						{{if $.LoggedIn}}
+						{{if eq (index $.UserPostVotes .ID) 1}}
+						<a href="/post/{{.ID}}/remVote" class="action active">👍 {{.Likes}}</a>
+						{{else}}
+						<a href="/post/{{.ID}}/like" class="action">👍 {{.Likes}}</a>
+						{{end}}
+
+						{{if eq (index $.UserPostVotes .ID) 0}}
+						<a href="/post/{{.ID}}/remVote" class="action active">👎 {{.Dislikes}}</a>
+						{{else}}
+						<a href="/post/{{.ID}}/dislike" class="action">👎 {{.Dislikes}}</a>
+						{{end}}
+						{{else}}
+						<span>👍 {{.Likes}}</span>
+						<span>👎 {{.Dislikes}}</span>
+						{{end}}
+						<a href="/post/{{.ID}}#comments" class="action">💬 {{.CommentCount}}</a>
+						<a href="/post/{{.ID}}" class="read-more-btn">View Post</a>
+					</div>
+
+					<div class="post-date">
+						{{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+					</div>
+				</div>
+
+
+				{{else}}
+				<div class="post-card">
+					<p>You haven't created any posts yet.</p>
+				</div>
+				{{end}}
+			</div>
+		</div>
+		{{else}}
+		<div class="post-section visible">
+			<h2>Posts You Liked</h2>
+			<div class="post-card-list">
+				{{range .LikedPosts}}
+				<div class="post-card">
+					<h3><a href="/post/{{.ID}}">{{.Title}}</a></h3>
+
+					{{if .Username}}
+					<p class="post-author">Posted by <a href="/user/{{.Username}}">{{.Username}}</a></p>
+					{{end}}
+
+					{{if .Image}}
+					<a href="/post/{{.ID}}" class="post-image">
+						<img src="/static/posts/{{.Image}}" alt="Post image">
+					</a>
+					{{end}}
+					<p class="post-content-snippet">{{.Content}}</p>
+
+					<div class="post-meta">
+						{{if $.LoggedIn}}
+						{{if eq (index $.UserPostVotes .ID) 1}}
+						<a href="/post/{{.ID}}/remVote" class="action active">👍 {{.Likes}}</a>
+						{{else}}
+						<a href="/post/{{.ID}}/like" class="action">👍 {{.Likes}}</a>
+						{{end}}
+
+						{{if eq (index $.UserPostVotes .ID) 0}}
+						<a href="/post/{{.ID}}/remVote" class="action active">👎 {{.Dislikes}}</a>
+						{{else}}
+						<a href="/post/{{.ID}}/dislike" class="action">👎 {{.Dislikes}}</a>
+						{{end}}
+						{{else}}
+						<span>👍 {{.Likes}}</span>
+						<span>👎 {{.Dislikes}}</span>
+						{{end}}
+						<a href="/post/{{.ID}}#comments" class="action">💬 {{.CommentCount}}</a>
+						<a href="/post/{{.ID}}" class="read-more-btn">View Post</a>
+					</div>
+
+					<div class="post-date">
+						{{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+					</div>
+				</div>
+
+				{{else}}
+				<div class="post-card">
+					<p>You haven't liked any posts yet.</p>
+				</div>
+				{{end}}
+			</div>
+		</div>
+		{{end}}
+	</div>
+</div>
+{{end}}

@@ -1,0 +1,223 @@
+{{define "pageCSS"}}
+<link rel="stylesheet" href="/static/post.css">
+{{end}}
+
+{{define "content"}}
+<div class="main-container">
+    <div class="left-panel">
+        <div class="card-img">
+            <img src="/static/image3.png" alt="Cute doodle lion" />
+        </div>
+        <p class="lion-quote">"I can't read, but I can roar! (soon)"</p>
+        <p class="lion-quote">- Simba -</p>
+    </div>
+    <div class="right-panel">
+        <h1>{{.Post.Title}}</h1>
+        <p class="post-meta">
+            Posted by
+            <strong><a href="/user/{{.Post.Username}}">{{.Post.Username}}</a></strong>
+            on
+            {{if eq .Post.CreatedAt .Post.EditedAt}}
+            {{.Post.CreatedAt.Format "January 2, 2006 at 15:04"}}
+            {{else}}
+            {{.Post.EditedAt.Format "January 2, 2006 at 15:04"}} (edited)
+            {{end}}
+        </p>
+        {{if .Post.Image}}
+        <div class="post-image">
+            <img src="/static/posts/{{.Post.Image}}" alt="Post image">
+        </div>
+        {{end}}
+        <p class="post-content">{{.Post.Content}}</p>
+
+        <div class="category-line">
+            <div class="post-tags">
+                {{range .Post.Categories}}
+                <span class="tag">{{.}}</span>
+                {{end}}
+            </div>
+        </div>
+
+        <div class="post-reactions">
+            {{if $.LoggedIn}}
+            {{if eq (index $.UserPostVotes .Post.ID) 1}}
+            <form method="POST" action="/post/{{.Post.ID}}/remVote">
+                <button type="submit" class="action active-like">👍 {{.Post.Likes}}</button>
+            </form>
+            {{else}}
+            <form method="POST" action="/post/{{.Post.ID}}/like">
+                <button type="submit" class="action">👍 {{.Post.Likes}}</button>
+            </form>
+            {{end}}
+
+
+            {{if eq (index $.UserPostVotes .Post.ID) 0}}
+            <form method="POST" action="/post/{{.Post.ID}}/remVote">
+                <button type="submit" class="action active-dislike">👎 {{.Post.Dislikes}}</button>
+            </form>
+            {{else}}
+            <form method="POST" action="/post/{{.Post.ID}}/dislike">
+                <button type="submit" class="action">👎 {{.Post.Dislikes}}</button>
+            </form>
+            {{end}}
+            {{else}}
+            <span>👍 {{.Post.Likes}}</span>
+            <span>👎 {{.Post.Dislikes}}</span>
+            {{end}}
+
+            <a href="#comments" class="action">💬 {{.Post.CommentCount}}</a>
+
+            {{if or (eq .LoggedInUserID .Post.UserID) (eq .LoggedInUserID 1)}}
+            <a href="/post/{{.Post.ID}}/post-edit" class="edit-btn">Edit</a>
+            <a href="/post/{{.Post.ID}}/delete" class="delete-btn">Delete</a>
+            {{end}}
+
+        </div>
+
+        <div class="comments-section" id="comments">
+            <h2>Comments</h2>
+            {{if .Comments}}
+            {{range .Comments}}
+            <div class="comment-card">
+                {{if and $.LoggedIn (eq $.CommentToEdit .ID)}}
+                <form method="POST" action="/comment/{{.ID}}/edit" class="edit-comment-form">
+                    <div class="comment-layout">
+                        <div class="comment-avatar">
+                            <a href="/user/{{.Username}}">
+                                <img src="/static/lions/{{.UserImage}}" alt="{{.Username}}'s profile"
+                                    class="comment-user-image">
+                            </a>
+                        </div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <a href="/user/{{.Username}}">{{.Username}}</a>
+                            </div>
+                            <textarea name="edit-content" required>{{.Content}}</textarea>
+                            <button type="submit" class="action">Edit</button>
+                        </div>
+                    </div>
+                </form>
+                {{else if and $.LoggedIn (eq $.CommentToReply .ID)}}
+                <form method="POST" action="/comment/{{.ID}}/reply" class="edit-comment-form">
+                    <div class="comment-layout">
+                        <div class="comment-avatar">
+                            <a href="/user/{{.Username}}">
+                                <img src="/static/lions/{{.UserImage}}" alt="{{.Username}}'s profile"
+                                    class="comment-user-image">
+                            </a>
+                        </div>
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <span>Reply to <a href="/user/{{.Username}}">{{.Username}}</a>'s comment</span>
+                            </div>
+                            <!-- Parent comment displayed in a blockquote -->
+                            <blockquote class="parent-comment">
+                                {{.Content}}
+                            </blockquote>
+                            <!-- Reply textarea with same styling as edit form -->
+                            <textarea name="reply-content" required placeholder="Write your reply..."></textarea>
+                            <div class="button-group">
+                                <button type="submit" class="action">Reply</button>
+                                <a href="/post/{{$.Post.ID}}#comments" class="cancel-btn">Cancel</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                {{else}}
+                <div class="comment-layout">
+                    <div class="comment-avatar">
+                        <a href="/user/{{.Username}}">
+                            <img src="/static/lions/{{.UserImage}}" alt="{{.Username}}'s profile"
+                                class="comment-user-image">
+                        </a>
+                    </div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <a href="/user/{{.Username}}">{{.Username}}</a>
+                        </div>
+                        <p>{{.Content}}</p>
+                        {{if .Replies}}
+                        <div class="replies-section">
+                            <h3>Replies:</h3>
+                            <hr class="reply-separator">
+                            {{range .Replies}}
+                            <div class="reply-content">
+                                <div class="reply-avatar">
+                                    <a href="/user/{{.Username}}">
+                                        <img src="/static/lions/{{.UserImage}}" alt="{{.Username}}'s profile"
+                                            class="comment-user-image">
+                                    </a>
+                                </div>
+                                <div class="reply-text">
+                                    <a href="/user/{{.Username}}" class="reply-username">{{.Username}}</a>
+                                    <span>{{.Content}}</span>
+                                    {{if eq $.LoggedInUserID .UserID}}
+                                    <a href="/reply/{{.ID}}/delete" class="delete-btn">Delete</a>
+                                    {{end}}
+                                </div>
+                            </div>
+                            <hr class="reply-separator">
+                            {{end}}
+                        </div>
+                        {{end}}
+                        <div class="comment-footer">
+                            <p class="comment-meta">
+                                Posted on
+                                {{if eq .CreatedAt .EditedAt}}
+                                {{.CreatedAt.Format "January 2, 2006 at 15:04"}}
+                                {{else}}
+                                {{.EditedAt.Format "January 2, 2006 at 15:04"}} (edited)
+                                {{end}}
+                            </p>
+                            <div class="comment-actions">
+                                {{if $.LoggedIn}}
+                                {{if eq (index $.UserCommentVotes .ID) 1}}
+                                <a href="/comment/{{.ID}}/remVote" class="action active-like">👍 {{.Likes}}</a>
+                                {{else}}
+                                <a href="/comment/{{.ID}}/like" class="action">👍 {{.Likes}}</a>
+                                {{end}}
+
+                                {{if eq (index $.UserCommentVotes .ID) 0}}
+                                <a href="/comment/{{.ID}}/remVote" class="action active-dislike">👎 {{.Dislikes}}</a>
+                                {{else}}
+                                <a href="/comment/{{.ID}}/dislike" class="action">👎 {{.Dislikes}}</a>
+                                {{end}}
+                                {{if ne $.LoggedInUserID .UserID}}
+                                <a href="/comment/{{.ID}}/reply" class="action">Reply</a>
+                                {{end}}
+                                {{else}}
+                                <span>👍 {{.Likes}}</span>
+                                <span>👎 {{.Dislikes}}</span>
+                                {{end}}
+
+                                {{if or (eq $.LoggedInUserID .UserID) (eq $.LoggedInUserID 1)}}
+                                <a href="/post/{{$.Post.ID}}/comment-edit/{{.ID}}" class="edit-btn">Edit</a>
+                                <a href="/comment/{{.ID}}/delete" class="delete-btn">Delete</a>
+                                {{end}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+            {{else}}
+            <p>No comments yet! Be the first to share your thoughts.</p>
+            {{end}}
+
+            {{if .LoggedIn}}
+            <form method="POST" action="/post/{{.Post.ID}}/comment" class="comment-form">
+                <input type="hidden" name="user_id" value="{{.LoggedInUserID}}">
+                <input type="hidden" name="post_id" value="{{.Post.ID}}">
+                <label>{{.Username}}</label>
+                <textarea name="content" placeholder="Add a comment..." required></textarea>
+                <button type="submit">Comment</button>
+            </form>
+            {{else}}
+            <p>You need to be logged in to comment.</p>
+            {{end}}
+        </div>
+    </div>
+</div>
+<a href="#" class="scroll-top-btn">↑</a>
+{{end}}

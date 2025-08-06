@@ -1,0 +1,60 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Literary Lions 🦁</title>
+		<link rel="stylesheet" href="/static/styles.css">
+		{{block "pageCSS" .}}{{end}}
+	</head>
+	<body>
+		<header>
+			<div class="header-content">
+				<a href="/" class="logo-link">
+					<img src="/static/logo.png" alt="Literary Lions Logo" class="lion-logo" />
+				</a>
+
+				<nav class="main-nav">
+					{{if .LoggedIn}}
+					<a href="/">Home</a>
+					<a href="/createpost" class="tooltip">Roar!
+						<span class="tooltiptext">Create a post!</span>
+					</a>					
+					{{else}}
+					<a href="/">Home</a>
+					{{end}}
+				</nav>
+
+				<form method="GET" action="/" class="search-form">
+					<input type="text" name="search" placeholder="Search for posts..." value="{{.Filters.Search}}">
+					<button type="submit">Search</button>
+				</form>
+
+				{{if .LoggedIn}}
+				<div class="auth-buttons">
+					<a href="/profile">Profile</a>
+					<a href="/logout">Log out</a>
+				</div>
+				{{else}}
+				<div class="auth-buttons">
+					<a href="/login">Login</a>
+					<a href="/register">Register</a>
+				</div>
+				{{end}}
+			</div>
+		</header>
+
+
+
+
+		<main>
+			{{block "content" .}}{{end}}
+		</main>
+
+		<footer>
+			<p>&copy; 2025 Literary Lions. Powered by kood/Sisu. Just grrr 🦁</p>
+		</footer>
+	</body>
+</html>
+{{end}}

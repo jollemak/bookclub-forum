@@ -1,0 +1,104 @@
+@startuml literary-lions
+
+' Custom styling to match project theme
+skinparam defaultFontName Itim
+skinparam backgroundColor #fdfdfd
+skinparam roundcorner 10
+skinparam shadowing false
+
+' Table styling
+skinparam class {
+    BackgroundColor #FDF6E3
+    BorderColor #f4b400
+    ArrowColor #f4b400
+    FontColor #333333
+    AttributeFontColor #666666
+}
+
+' Relationship line styling
+skinparam arrow {
+    Color #f4b400
+    Thickness 1.5
+}
+
+
+' Entity styling
+!define table(x) class x << (T,#f4b400) >>
+!define primary_key(x) <b><u>x</u></b>
+!define foreign_key(x) <i>#x#</i>
+
+table(users) {
+    primary_key(id): INTEGER
+    username: TEXT
+    email: TEXT
+    password: TEXT
+    profile_image: TEXT
+    created_at: DATETIME
+    deleted_at: DATETIME
+}
+
+table(posts) {
+    primary_key(id): INTEGER
+    foreign_key(user_id): INTEGER
+    title: TEXT
+    content: TEXT
+    post_image: TEXT
+    created_at: DATETIME
+    deleted_at: DATETIME
+    edited_at: DATETIME
+}
+
+table(comments) {
+    primary_key(id): INTEGER
+    foreign_key(post_id): INTEGER
+    foreign_key(user_id): INTEGER
+    content: TEXT
+    created_at: DATETIME
+    deleted_at: DATETIME
+    edited_at: DATETIME
+}
+
+table(replies) {
+    primary_key(id): INTEGER
+    foreign_key(comment_id): INTEGER
+    foreign_key(user_id): INTEGER
+    content: TEXT
+    created_at: DATETIME
+}
+
+table(post_votes) {
+    primary_key(id): INTEGER
+    foreign_key(user_id): INTEGER
+    foreign_key(post_id): INTEGER
+    vote: INTEGER
+}
+
+table(comment_votes) {
+    primary_key(id): INTEGER
+    foreign_key(user_id): INTEGER
+    foreign_key(comment_id): INTEGER
+    vote: INTEGER
+}
+
+table(categories) {
+    primary_key(id): INTEGER
+    name: TEXT
+}
+
+table(post_categories) {
+    primary_key(post_id): INTEGER
+    primary_key(category_id): INTEGER
+}
+
+users ||--o{ posts : "creates"
+users ||--o{ comments : "writes"
+users ||--o{ replies : "writes"
+posts ||--o{ comments : "has"
+comments ||--o{ replies : "has"
+posts ||--o{ post_votes : "receives"
+comments ||--o{ comment_votes : "receives"
+posts ||--o{ post_categories : "categorized as"
+categories ||--o{ post_categories : "includes"
+users ||--o{ post_votes : "casts"
+users ||--o{ comment_votes : "casts"
+@enduml

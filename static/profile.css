@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?&family=Itim&display=swap');
+
+.profile-page {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2em;
+	padding: 2em;
+	max-width: 1400px;
+	margin: 0 auto;
+	align-items: flex-start;
+}
+
+.profile-header h1 {
+	margin-bottom: 0.4em;
+	font-size: 1.8em;
+}
+
+.profile-form h2 {
+	margin-top: 0.4em;
+}
+
+.profile-settings {
+	flex: 1;
+	min-width: 360px;
+	background: #fff8e7;
+	padding: 2em;
+	border: 2px solid #f4b400;
+	border-radius: 10px;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.profile-posts {
+	flex: 2;
+	min-width: 360px;
+	background: #fff8e7;
+	padding: 2em;
+	border: 2px solid #f4b400;
+	border-radius: 10px;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+	display: flex;
+	flex-direction: column;
+	gap: 2em;
+}
+
+.post-section h2 {
+	margin-bottom: 0.5em;
+	margin-top: 0.2em;
+	font-size: 1.8em;
+	text-align: center;
+}
+
+.post-card-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+}
+
+.post-card {
+	flex: 1 1 calc(50% - 1em);
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 1.5em;
+	text-align: center;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+	font-family: "Itim", cursive;
+	color: #333;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.8em;
+}
+
+.post-card h3 {
+	font-size: 1.6em;
+	color: #333;
+}
+
+.profile-header {
+	text-align: center;
+}
+
+.profile-pic {
+	width: 150px;
+	height: 150px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #f4b400;
+}
+
+.profile-form {
+	width: 100%;
+	display: flex;
+	gap: 1em;
+	flex-direction: column;
+	align-items: center;
+}
+
+.form-group,
+.success-msg,
+.update-btn {
+	width: 100%;
+	max-width: 400px;
+	box-sizing: border-box;
+}
+
+.form-group label {
+	font-size: 1.2em;
+	margin-bottom: 0.3em;
+	display: block;
+}
+
+.form-group input {
+	width: 100%;
+	padding: 0.8em;
+	border-radius: 6px;
+	border: 1px solid #ccc;
+	font-size: 1.1em;
+	font-family: "Itim", cursive;
+	box-sizing: border-box;
+}
+
+.update-btn {
+	background-color: #f4b400;
+	color: #333;
+	border: none;
+	padding: 0.9em;
+	font-size: 1.4em;
+	border-radius: 6px;
+	cursor: pointer;
+	font-family: "Itim", cursive;
+}
+
+.update-btn:hover {
+	background-color: #dca000;
+}
+
+.success-msg {
+	color: green;
+	font-weight: bold;
+}
+
+.form-error {
+	color: #a61015;
+	font-weight: bold;
+	margin-top: 0.5em;
+}
+
+.avatar-grid {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 1em;
+	margin-top: 1em;
+}
+
+.avatar-option {
+	cursor: pointer;
+	text-align: center;
+}
+
+.avatar-option input {
+	display: none;
+}
+
+.avatar-option img {
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	border: 2px solid transparent;
+	transition: border 0.2s, box-shadow 0.2s;
+	object-fit: cover;
+}
+
+.avatar-option input:checked + img {
+	border-color: #d9141b;
+	box-shadow: 0 0 5px #d9141b;
+}
+
+.form-error {
+	color: #a61015;
+	background-color: #ffeaea;
+	padding: 10px 15px;
+	border: 2px solid #a61015;
+	border-radius: 6px;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 1em;
+	margin-bottom: 1em;
+  }
+
+  .success-msg {
+	color: #1b7a1b;
+	background-color: #eaffea;
+	padding: 10px 15px;
+	border: 2px solid #1b7a1b;
+	border-radius: 6px;
+	font-weight: bold;
+	text-align: center;
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+.post-content-snippet {
+	font-size: 1.4em;
+	color: #333;
+	margin-top: -0.5em;
+}
+
+.post-author {
+	font-size: 1em;
+	color: #777;
+	margin-top: -0.4em; /* 🔥 tighten upward */
+}
+
+.post-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	justify-content: center;
+}
+
+.post-meta .action,
+.post-meta .read-more-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 48px;
+	padding: 0 1em;
+	background-color: #fff3cf;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+	font-size: 1.2em;
+	font-weight: 500;
+	font-family: "Itim", cursive;
+	text-decoration: none;
+	color: #333;
+}
+
+.post-meta .read-more-btn {
+	background-color: #015D52;
+	color: white;
+}
+
+.post-meta .action:hover,
+.post-meta .read-more-btn:hover {
+	transform: scale(1.05);
+}
+
+.post-meta .read-more-btn:hover {
+	background-color: #347d75;
+}
+
+.post-date {
+	font-size: 0.95em;
+	color: #777;
+}
+
+.user-post .post-image {
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    margin: 1em 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.user-post .post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+}
+
+.file-input-wrapper {
+    position: relative;
+    margin: 0.5em 0 1.5em 0;
+    padding: 1em;
+    border: 2px dashed #f4b400;
+    border-radius: 8px;
+    background-color: #fff8e7;
+    text-align: center;
+}
+
+.file-input-wrapper::before {
+    content: 'Choose Avatar';
+    position: relative;
+    display: inline-block;
+    background: #015D52;
+    color: white;
+    padding: 0.6em 1.2em;
+    border-radius: 5px;
+    margin-bottom: 0.5em;
+    font-family: "Itim", cursive;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.file-input-wrapper input[type="file"] {
+    font-size: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-input-wrapper:hover {
+    background-color: #fff3cf;
+}
+
+.file-input-wrapper:hover::before {
+    background-color: #347d75;
+}
+
+.image-note {
+    color: #666;
+    font-size: 0.9em;
+    margin: 0.2em 0;
+    font-style: italic;
+}
+
+.toggle-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 1em;
+	margin-bottom: 0.5em;
+}
+
+.toggle-btn {
+	padding: 0.8em 1.5em;
+	font-size: 1.1em;
+	border: 2px solid #f4b400;
+	background-color: transparent;
+	color: #f4b400;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-decoration: none;
+	display: inline-block;
+	background-color: transparent;
+}
+
+.toggle-btn:hover {
+	background-color: #e5a900;
+	color: white;
+}
+
+/* Remove pointer-events: none and make sure background-color is explicitly set */
+.toggle-btn.active {
+	background-color: #f4b400;
+	color: white;
+}

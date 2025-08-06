@@ -1,0 +1,494 @@
+@import url('https://fonts.googleapis.com/css2?&family=Itim&display=swap');
+
+body {
+	font-family: "Itim", cursive;
+	margin: 0;
+	padding: 0;
+	font-weight: 300;
+	background-color: #fdfdfd;
+}
+
+header {
+	background-color: #f4b400;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+	transition: color 0.2s ease;
+}
+
+.header-content {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	padding: 2em;
+	gap: 2em;
+	max-width: 1400px;
+	margin: 0 auto;
+	background-color: #f4b400;
+	flex-wrap: wrap;
+}
+
+.header-left {
+	display: flex;
+	align-items: center;
+	flex: 1;
+	min-width: 300px;
+	gap: 1.5em;
+}
+
+.logo-link {
+	display: flex;
+	align-items: center;
+}
+
+.lion-logo {
+	height: 150px;
+	width: auto;
+	object-fit: contain;
+	display: block;
+}
+
+.main-nav {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	flex-wrap: wrap;
+	flex: 1;
+	text-decoration: none;
+}
+
+.main-nav a {
+	font-size: 30px;
+	background-color: #f4b400;
+	color: black;
+	padding: 10px 20px;
+	border: 2px solid black;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	font-family: "Itim", cursive;
+	text-decoration: none;
+}
+
+.main-nav a:hover {
+	background-color: #f5c533;
+}
+
+.main-nav .tooltip {
+	position: relative;
+	display: inline-block;
+}
+
+.main-nav .tooltiptext {
+	visibility: hidden;
+	opacity: 0;
+	width: max-content;
+	background-color: #333;
+	color: #fff;
+	text-align: center;
+	padding: 5px 10px;
+	border-radius: 5px;
+
+	position: absolute;
+	bottom: 120%;
+	left: 50%;
+	transform: translateX(-50%);
+	transition: opacity 0.3s ease;
+	white-space: nowrap;
+	z-index: 10;
+}
+
+.main-nav .tooltiptext::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	margin-left: -5px;
+	border-width: 5px;
+	border-style: solid;
+	border-color: #333 transparent transparent transparent;
+}
+
+.main-nav .tooltip:hover .tooltiptext {
+	visibility: visible;
+	opacity: 1;
+}
+
+
+.search-right {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex: 1;
+	min-width: 300px;
+	flex-wrap: wrap;
+}
+
+.search-form {
+	display: flex;
+	align-items: center;
+}
+
+.search-form input {
+	padding: 12px 16px;
+	width: 330px;
+	max-width: 100%;
+	font-family: "Itim", cursive;
+	font-size: 30px;
+	border: 2px solid black;
+	border-radius: 5px;
+	box-sizing: border-box;
+	outline: none;
+}
+
+.search-form input:focus {
+	border-color: #d9141b;
+	box-shadow: 0 0 5px rgba(217, 20, 28, 0.5);
+}
+
+.search-form button {
+	padding: 10px 20px;
+	margin-left: 10px;
+	background-color: #d9141b;
+	color: #f5f5f5;
+	font-size: 30px;
+	border: 2px solid black;
+	border-radius: 5px;
+	cursor: pointer;
+	font-family: "Itim", cursive;
+}
+
+.search-form button:hover {
+	background-color: #e14349;
+}
+
+.auth-buttons {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+}
+
+.auth-buttons a {
+	font-size: 30px;
+	background-color: #f4b400;
+	color: black;
+	padding: 10px 20px;
+	border: 2px solid black;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+	font-family: "Itim", cursive;
+	text-decoration: none;
+}
+
+.auth-buttons a:hover {
+	background-color: #f5c533;
+}
+
+.main-container {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	margin: 2em auto;
+	max-width: 1400px;
+	gap: 3em;
+	padding: 0 2em;
+	flex-wrap: wrap;
+}
+
+.card-img img {
+	width: 100%;
+	max-width: 500px;
+	border-radius: 8px;
+	box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.two-column-layout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2em;
+	width: 100%;
+}
+
+.left-panel {
+	flex: 1;
+	min-width: 300px;
+	text-align: center;
+}
+
+.right-panel {
+	flex: 2;
+	min-width: 400px;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5em;
+}
+
+.lion-quote {
+	font-size: 1.8em;
+	margin-top: 1em;
+	color: #333;
+}
+
+.post-tags {
+	display: flex;
+	gap: 0.5em;
+	margin-left: auto;
+	flex-wrap: wrap;
+}
+
+.tag {
+	background: #ffeeba;
+	color: #663c00;
+	border-radius: 5px;
+	padding: 0.55em 0.6em;
+	font-size: 1.2em;
+	font-weight: 500;
+	font-family: "Itim", cursive;
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.post-card {
+	background-color: #fff8e7;
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	padding: 1em 1.5em;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.no-post-card {
+	background-color: #fff8e7;
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	padding: 1em 1.5em;
+	align-items: center;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.no-post-card p{
+	text-align: center;
+	font-size: 1.6em;
+}
+
+.post-header {
+	margin: 0 0 0.5em 0;
+	font-size: 1.8em;
+}
+
+.post-meta {
+	font-size: 1.2em;
+	color: #666;
+	margin-bottom: 0.8em;
+}
+
+.post-meta a {
+	color: #ff6b00;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.post-meta a:hover {
+	color: #cc5500;
+
+}
+
+.post-snippet {
+	font-size: 1.7em;
+	color: #333;
+}
+
+.post-actions {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	margin-top: 0.5em;
+	font-size: 1.2em;
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.post-actions .action-group {
+	display: flex;
+	align-items: center;
+	gap: 1em;
+	flex-wrap: wrap;
+}
+
+.post-actions .action {
+	display: flex;
+	align-items: center;
+	gap: 0.3em;
+	padding: 0.4em 0.8em;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	background-color: #fff3cf;
+	color: #444;
+	text-decoration: none;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.post-actions .action:hover {
+	background-color: #ffe38d;
+	transform: scale(1.05);
+}
+
+.read-more-btn {
+	background-color: #015D52;
+	color: white;
+	border: none;
+	padding: 0.6em 1.2em;
+	border-radius: 5px;
+	cursor: pointer;
+	text-decoration: none;
+	font-family: "Itim", cursive;
+	font-size: 1.2em;
+	transition: background-color 0.2s ease;
+}
+
+.read-more-btn:hover {
+	background-color: #347d75;
+}
+
+footer {
+	text-align: center;
+	padding: 1em;
+	background-color: #eee;
+	font-size: 20px;
+	color: #333;
+}
+
+.scroll-top-btn {
+	position: fixed;
+	bottom: 1em;
+	right: 1em;
+	background: #f4b400;
+	color: white;
+	padding: 0.5em 1em;
+	border-radius: 5px;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.action.active-like {
+	background-color: #dff4cb;
+	border-color: #a5d28a;
+}
+
+.action.active-dislike {
+	background-color: #ffd4d4;
+	border-color: #ff7b7b;
+}
+
+/* Added code */
+.filters {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    align-items: center;
+}
+
+.filter-select {
+    font-family: "Itim", cursive;
+    font-size: 1.2em;
+    padding: 0.5em 1em;
+    border: 2px solid #f4b400;
+    border-radius: 6px;
+    background-color: #fff8e7;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-select:hover {
+    background-color: #fff3cf;
+    border-color: #e5a900;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #d9141b;
+    box-shadow: 0 0 0 2px rgba(217, 20, 27, 0.2);
+}
+
+.filter-submit {
+    font-family: "Itim", cursive;
+    font-size: 1.2em;
+    padding: 0.6em 1.5em;
+    background-color: #015D52;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.filter-submit:hover {
+    background-color: #347d75;
+}
+
+.post-image {
+    width: 100%;
+    max-height: 500px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin: 1em 0;
+}
+
+.post-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.post-card .post-image {
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    margin: 1em 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+.post-card .post-image img {
+    max-width: 100%;
+    max-height: 400px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.post-metadata {
+    margin: 1em 0;
+}
+
+.post-metadata .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    justify-content: flex-start;
+}
